@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOS Queda protótipo</title>
+<meta name="claude:search" content="Protótipo navegável do app SOS Queda, para motociclistas e motoboys, mostrado dentro de uma moldura de celular. Dá para simular uma queda, ver a contagem regressiva para cancelar, o pedido de socorro com SMS e ligação para o contato, o 192 com um toque, a ficha médica, os contatos e os ajustes. Abaixo há propostas de nome e de logotipo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--page:#17191c;--pageInk:#f3f3f1;--muted:#a9adb3;
+--bg:light-dark(#f4f4f2,#101214);--card:light-dark(#ffffff,#1c1f23);--ink:light-dark(#16181b,#f1f2f3);--sub:light-dark(#5d636b,#a3a9b1);--line:light-dark(#e2e3e0,#2c3036);
+--red:#e3262b;--redDk:#b3161b;--yel:#ffd21f;--ok:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--page);color:var(--pageInk);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,72px);max-width:1240px;margin:auto;align-items:start}
+.intro h1{font-size:clamp(36px,5vw,52px);font-weight:800}
+.intro p{color:var(--muted);max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.chips button{background:#24282d;border:1px solid #343940;border-radius:999px;padding:10px 16px;min-height:44px;color:var(--pageInk)}
+.chips button[aria-current=true]{background:var(--red);border-color:var(--red)}
+.note{font-size:14px;color:var(--muted);border-left:3px solid var(--yel);padding-left:12px;max-width:60ch}
+.phone{width:min(390px,92vw);height:min(820px,88vh);min-height:620px;border-radius:44px;background:#0b0c0d;padding:12px;box-shadow:0 30px 60px #0008,inset 0 0 0 2px #2b2f34}
+.scr{height:100%;border-radius:34px;overflow:hidden;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;position:relative}
+.status{display:flex;justify-content:space-between;padding:12px 24px 6px;font-size:13px;font-weight:600}
+.view{flex:1;overflow-y:auto;padding:8px 18px 18px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:var(--card)}
+.tabs button{background:none;border:0;padding:10px 0 14px;font-size:13px;color:var(--sub);display:grid;justify-items:center;gap:2px;min-height:56px}
+.tabs button[aria-current=true]{color:var(--red);font-weight:700}
+.tabs svg{width:22px;height:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.h{font-size:28px;font-weight:700;margin:6px 0 12px}
+.small{font-size:13px;color:var(--sub)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;min-height:52px;font-weight:700;font-size:17px;background:var(--red);color:#fff}
+.btn.alt{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn.ok{background:var(--ok)}
+.btn+.btn{margin-top:10px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input[type=text],input[type=tel],select,textarea{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+textarea{min-height:88px;resize:vertical}
+.sw{appearance:none;width:52px;height:30px;border-radius:99px;background:var(--line);position:relative;flex:none;cursor:pointer;transition:.2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:.2s}
+.sw:checked{background:var(--ok)}.sw:checked::after{left:25px}
+input[type=range]{width:100%;accent-color:var(--red);height:32px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;padding:10px 0;border-radius:9px;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--card);font-weight:700;box-shadow:0 1px 3px #0002}
+.shield{display:grid;place-items:center;margin:8px 0 14px}
+.shield .ring{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 35% 30%,#ff5a5e,var(--red) 55%,var(--redDk));color:#fff;box-shadow:0 0 0 12px color-mix(in srgb,var(--red) 16%,transparent),0 0 0 26px color-mix(in srgb,var(--red) 7%,transparent)}
+.shield.off .ring{background:radial-gradient(circle at 35% 30%,#9aa0a6,#6b7177);box-shadow:none}
+.ring b{font-family:"Barlow Condensed";font-size:30px;display:block;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.stats b{display:block;font-family:"Barlow Condensed";font-size:24px}
+.alarm{position:absolute;inset:0;background:var(--red);color:#fff;display:flex;flex-direction:column;padding:56px 22px 26px;text-align:center}
+.alarm h2{font-size:40px;font-weight:800}
+.count{position:relative;width:230px;height:230px;margin:22px auto}
+.count svg{width:100%;height:100%;transform:rotate(-90deg)}
+.count span{position:absolute;inset:0;display:grid;place-items:center;font-family:"Barlow Condensed";font-size:96px;font-weight:800}
+.alarm .btn{background:#fff;color:var(--red);font-size:22px;min-height:72px}
+.alarm .btn.ghost{background:transparent;color:#fff;border:2px solid #fff8;font-size:16px;min-height:52px}
+.step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:8px 0;align-items:start}
+.dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;color:#fff}
+.dot.done{background:var(--ok);border-color:var(--ok)}
+.dot.run{border-color:var(--yel);border-top-color:transparent;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.call192{background:var(--yel);color:#16181b;font-size:22px;min-height:72px}
+.helmet{background:#16181b;color:#fff;border-radius:14px;padding:12px 14px;font-weight:600;display:flex;gap:10px;align-items:center}
+.lock{position:absolute;inset:0;background:linear-gradient(#22262b,#0e1012);color:#fff;padding:52px 20px 20px;display:flex;flex-direction:column}
+.lock .time{font-family:"Barlow Condensed";font-size:76px;font-weight:700;text-align:center;line-height:1}
+.med{background:#fff;color:#16181b;border-radius:18px;padding:14px;margin-top:18px;border-top:8px solid var(--red)}
+.med dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:8px 0 0;font-size:15px}
+.med dt{color:#5d636b}.med dd{margin:0;font-weight:600}
+.dial{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center}
+.dial .num{font-family:"Barlow Condensed";font-size:72px;font-weight:700}
+.dial .go{width:80px;height:80px;border-radius:50%;background:var(--ok);border:0;color:#fff;display:grid;place-items:center}
+.hist li{padding:10px 0;border-bottom:1px solid var(--line);list-style:none}
+.hist{padding:0;margin:0}
+.tag{font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--line)}
+.tag.r{background:var(--red);color:#fff}
+.ex{font-size:12px;color:var(--sub);margin:4px 0 10px}
+.logos{background:#f3f3f1;color:#16181b}
+.logos .in{max-width:1240px;margin:auto}
+.logos h2{font-size:clamp(32px,4vw,44px);font-weight:800}
+.lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px}
+.lg figure{margin:0;background:#fff;border-radius:20px;padding:20px;border:1px solid #e2e3e0}
+.lg svg{width:100%;height:150px;display:block}
+.lg figcaption b{font-family:"Barlow Condensed";font-size:24px;display:block}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px}
+.names div{border-left:4px solid var(--red);padding:6px 0 6px 14px}
+.names b{font-family:"Barlow Condensed";font-size:26px;display:block}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.phone{margin:auto}}
+@media(max-width:460px){.phone{width:100%;border-radius:0;padding:0;height:100svh;min-height:600px;box-shadow:none}.scr{border-radius:0}.top .band{padding:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section class="band">
+ <div class="top">
+  <div class="intro">
+   <h1>SOS Queda</h1>
+   <p>Protótipo navegável para testar as telas e os ajustes antes de desenvolver o app. Toque em “Simular queda” na tela inicial para ver o fluxo completo.</p>
+   <div class="chips" id="chips"></div>
+   <p class="note">Protótipo sem dados reais: nomes e telefones são exemplos. No app de verdade, o Android não deixa ligar sozinho para o 192, então o app liga para o contato da família e deixa o 192 discado para um toque.</p>
+  </div>
+  <div class="phone"><div class="scr" id="scr">
+   <div class="status"><span id="clock">9:41</span><span>4G ▮▮▮ 82%</span></div>
+   <div class="view" id="view"></div>
+   <nav class="tabs" id="tabs"></nav>
+   <div id="layer"></div>
+  </div></div>
+ </div>
+</section>
+
+<section class="band logos">
+ <div class="in">
+  <h2>Nome e logotipo</h2>
+  <p>Três propostas de logotipo para escolher. Todas usam o vermelho de emergência e o amarelo de sinalização.</p>
+  <div class="lg">
+   <figure>
+    <svg viewBox="0 0 200 150" aria-label="Capacete com linha de pulso">
+     <rect x="40" y="10" width="120" height="120" rx="30" fill="#e3262b"/>
+     <path d="M66 88c0-26 16-44 40-44 20 0 34 14 36 34l2 12H66z" fill="#fff"/>
+     <path d="M104 64h34c2 5 3 9 4 14h-38z" fill="#16181b"/>
+     <path d="M52 104h26l8-14 10 26 10-20h42" fill="none" stroke="#ffd21f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+    <figcaption><b>Capacete e pulso</b><span class="small">O capacete com o sinal de vida. Fica legível como ícone pequeno na Play Store.</span></figcaption>
+   </figure>
+   <figure>
+    <svg viewBox="0 0 200 150" aria-label="Pino de localização com roda">
+     <path d="M100 8c-30 0-52 22-52 52 0 38 52 82 52 82s52-44 52-82c0-30-22-52-52-52z" fill="#e3262b"/>
+     <circle cx="100" cy="58" r="30" fill="#16181b"/>
+     <circle cx="100" cy="58" r="14" fill="#fff"/>
+     <path d="M100 32v52M74 58h52" stroke="#16181b" stroke-width="4"/>
+     <circle cx="100" cy="58" r="6" fill="#e3262b"/>
+     <path d="M70 140h60" stroke="#ffd21f" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+    <figcaption><b>Roda no mapa</b><span class="small">A roda dentro do pino de localização: “onde você caiu, a ajuda chega”.</span></figcaption>
+   </figure>
+   <figure>
+    <svg viewBox="0 0 200 150" aria-label="Palavra SOS QUEDA com Q inclinado">
+     <text x="100" y="66" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="56" fill="#e3262b">SOS</text>
+     <g transform="rotate(-18 52 104)"><circle cx="52" cy="104" r="22" fill="none" stroke="#16181b" stroke-width="9"/><path d="M62 116l14 12" stroke="#16181b" stroke-width="9" stroke-linecap="round"/></g>
+     <text x="80" y="124" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="50" fill="#16181b">UEDA</text>
+     <path d="M20 138h150" stroke="#ffd21f" stroke-width="6" stroke-linecap="round" stroke-dasharray="18 10"/>
+    </svg>
+    <figcaption><b>Q de pneu</b><span class="small">O Q vira uma roda tombada sobre a faixa da pista. É uma marca só de texto, fácil de aplicar em adesivo.</span></figcaption>
+   </figure>
+  </div>
+  <div class="names">
+   <div><b>SOS Queda</b><span class="small">Diz o que faz e é fácil de achar na busca da Play Store. É minha recomendação.</span></div>
+   <div><b>Garupa</b><span class="small">“A garupa que cuida de você.” Tem mais personalidade, mas precisa explicar o que faz.</span></div>
+   <div><b>Caiu, Chamou</b><span class="small">É direto e fácil de lembrar, e funciona bem em adesivo de capacete.</span></div>
+   <div><b>Vigia Moto</b><span class="small">Passa a ideia de proteção constante durante a jornada do motoboy.</span></div>
+  </div>
+  <p class="small" style="margin-top:18px">Antes de fixar o nome, vale checar se ele está livre no INPI e na Play Store.</p>
+ </div>
+</section>
+
+<script>
+{
+const ic={
+home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>',
+ficha:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 8v6M9 11h6"/></svg>',
+cont:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M17 7v6M14 10h6"/></svg>',
+aj:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>'};
+const KEY='sosq1';
+const def={on:true,secs:20,sens:'Média',speed:20,sirene:true,lanterna:true,lockMed:true,callFam:true,sms:true,jornada:false,
+msg:'Sofri uma possível queda de moto. Minha localização: {link}. Se eu não atender, chame o SAMU 192.',
+med:{nome:'',sangue:'',alergias:'',doencas:'',remedios:'',plano:''},
+contacts:[{n:'Contato exemplo 1',t:'(92) 5555-0101'},{n:'Contato exemplo 2',t:'(92) 5555-0102'}],
+hist:[{d:'10/12 18:42',t:'Cancelado',x:'Celular caiu do suporte'}],onb:false};
+let S;try{S=Object.assign({},def,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S={...def}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+let tab=S.onb?'home':'onb',timer=null,left=0,seq=[];
+const screens=[['onb','Boas-vindas'],['home','Início'],['queda','Queda detectada'],['socorro','Socorro acionado'],['lock','Tela bloqueada'],['ficha','Ficha médica'],['cont','Contatos'],['aj','Ajustes'],['hist','Histórico']];
+
+function chips(cur){$('chips').innerHTML=screens.map(([k,l])=>`<button data-go="${k}" aria-current="${k===cur}">${l}</button>`).join('')}
+function tabs(cur){
+ const t=[['home','Início',ic.home],['ficha','Ficha',ic.ficha],['cont','Contatos',ic.cont],['aj','Ajustes',ic.aj]];
+ $('tabs').style.display=cur==='onb'?'none':'';
+ $('tabs').innerHTML=t.map(([k,l,i])=>`<button data-go="${k}" aria-current="${k===cur||(cur==='hist'&&k==='home')}">${i}${l}</button>`).join('')}
+const sw=(id,l,d)=>`<div class="row" style="padding:8px 0"><div><b style="font-weight:600">${l}</b>${d?`<div class="small">${d}</div>`:''}</div><input type="checkbox" class="sw" id="${id}" ${S[id]?'checked':''} aria-label="${l}"></div>`;
+
+const V={
+onb:()=>`<div style="text-align:center;padding-top:20px"><div style="width:150px;margin:auto">${document.querySelector('.lg svg').outerHTML}</div>
+<h2 class="h" style="font-size:40px">SOS Queda</h2><p>Se você cair de moto e não responder, o app avisa sua família e deixa o SAMU a um toque.</p></div>
+<div class="card"><b>O app vai pedir acesso a</b>
+${[['Sensores de movimento','para perceber a queda'],['Localização','para mandar onde você está'],['Telefone','para ligar para seu contato'],['SMS','para avisar mesmo sem internet'],['Notificações','para ficar ativo em segundo plano']].map(([a,b])=>`<div class="step"><div class="dot done">✓</div><div><b style="font-weight:600">${a}</b><div class="small">${b}</div></div></div>`).join('')}</div>
+<button class="btn" data-act="start">Começar</button>`,
+home:()=>`<div class="row"><h2 class="h">Olá, piloto</h2><button class="btn alt" style="width:auto;min-height:44px;padding:8px 14px;font-size:14px" data-go="hist">Histórico</button></div>
+<div class="shield ${S.on?'':'off'}"><div class="ring"><div><b>${S.on?'PROTEGIDO':'PAUSADO'}</b><span style="font-size:14px">${S.on?'Modo pilotando ativo':'Proteção desligada'}</span></div></div></div>
+<div class="card row"><div><b>Proteção automática</b><div class="small">Liga sozinha acima de ${S.speed} km/h</div></div><input type="checkbox" class="sw" id="on" ${S.on?'checked':''} aria-label="Proteção automática"></div>
+<div class="stats"><div><b>34</b><span class="small">km/h agora</span></div><div><b>${S.secs}s</b><span class="small">para cancelar</span></div><div><b>${S.contacts.length}</b><span class="small">contatos</span></div></div>
+${S.jornada?'<div class="card row"><div><b>Jornada de trabalho</b><div class="small">Iniciada às 08:02 · 47 entregas</div></div><span class="tag r">Motoboy</span></div>':''}
+<button class="btn" data-act="fall" ${S.on?'':'disabled style="opacity:.5"'}>Simular queda</button>
+<p class="ex">Os números de velocidade e entregas são exemplos.</p>`,
+ficha:()=>`<h2 class="h">Ficha médica</h2><p class="small">Aparece na tela bloqueada depois de uma queda, para quem for socorrer. Fica só no seu celular.</p>
+${[['nome','Nome','text','Como quer ser chamado'],['plano','Plano de saúde','text','Nome e número da carteirinha'],['alergias','Alergias','text','Ex.: dipirona, penicilina'],['doencas','Doenças e condições','text','Ex.: diabetes, epilepsia'],['remedios','Remédios em uso','text','Nome e dose']].map(([k,l,t,p],i)=>`${i===1?`<label for="sangue">Tipo sanguíneo</label><select id="sangue">${['','A+','A-','B+','B-','AB+','AB-','O+','O-','Não sei'].map(o=>`<option ${S.med.sangue===o?'selected':''}>${o}</option>`).join('')}</select>`:''}<label for="m_${k}">${l}</label><input type="text" id="m_${k}" data-med="${k}" value="${esc(S.med[k])}" placeholder="${p}">`).join('')}
+<div style="margin-top:16px"><button class="btn" data-go="lock">Ver como aparece na tela bloqueada</button></div>`,
+cont:()=>`<h2 class="h">Contatos de emergência</h2><p class="small">O primeiro da lista recebe a ligação automática. Todos recebem SMS com a localização.</p>
+${S.contacts.map((c,i)=>`<div class="card row"><div><b>${i===0?'1º · ':''}${esc(c.n)}</b><div class="small">${esc(c.t)}</div></div><div style="display:flex;gap:6px">${i?`<button class="btn alt" style="width:44px;padding:0;min-height:44px" data-up="${i}" aria-label="Subir">↑</button>`:''}<button class="btn alt" style="width:44px;padding:0;min-height:44px" data-del="${i}" aria-label="Remover">✕</button></div></div>`).join('')||'<div class="card small">Nenhum contato. Adicione pelo menos um.</div>'}
+<p class="ex">Os contatos já listados são exemplos.</p>
+<div class="card"><b>Adicionar contato</b><label for="cn">Nome</label><input type="text" id="cn" placeholder="Nome"><label for="ct">Telefone</label><input type="tel" id="ct" placeholder="(00) 00000-0000"><div style="margin-top:12px"><button class="btn" data-act="add">Adicionar</button></div></div>`,
+aj:()=>`<h2 class="h">Ajustes</h2>
+<div class="card"><label for="secs" style="margin-top:0">Tempo para cancelar: <span id="secsV">${S.secs}</span> s</label><input type="range" id="secs" min="10" max="60" step="5" value="${S.secs}">
+<label>Sensibilidade da detecção</label><div class="seg" id="sens">${['Baixa','Média','Alta'].map(o=>`<button aria-pressed="${S.sens===o}" data-sens="${o}">${o}</button>`).join('')}</div>
+<p class="small">Alta detecta quedas leves, mas dispara mais alarmes falsos.</p>
+<label for="speed">Ligar proteção acima de: <span id="speedV">${S.speed}</span> km/h</label><input type="range" id="speed" min="5" max="40" step="5" value="${S.speed}"></div>
+<div class="card">${sw('callFam','Ligar para o 1º contato','Ligação automática após a contagem')}${sw('sms','Enviar SMS com localização','Para todos os contatos')}${sw('sirene','Sirene após a queda','Ajuda quem passa a te encontrar')}${sw('lanterna','Lanterna piscando','Útil à noite')}${sw('lockMed','Ficha médica na tela bloqueada','')}${sw('jornada','Modo motoboy','Liga a proteção com a jornada de trabalho')}</div>
+<div class="card"><label for="msg" style="margin-top:0">Mensagem do SMS</label><textarea id="msg">${esc(S.msg)}</textarea><p class="small">{link} vira o link do mapa com sua localização.</p></div>
+<button class="btn alt" data-act="reset">Restaurar padrão do protótipo</button>`,
+hist:()=>`<h2 class="h">Histórico</h2><ul class="hist">${S.hist.map(h=>`<li><div class="row"><b>${esc(h.d)}</b><span class="tag ${h.t==='Socorro'?'r':''}">${esc(h.t)}</span></div><div class="small">${esc(h.x)}</div></li>`).join('')}</ul><p class="ex">O primeiro registro é um exemplo.</p>`
+};
+
+function go(k){
+ stop();$('layer').innerHTML='';
+ if(k==='queda')return fall();
+ if(k==='socorro')return sos();
+ if(k==='lock')return lock();
+ tab=k;$('view').innerHTML=V[k]();$('view').scrollTop=0;tabs(k);chips(k);
+}
+function stop(){clearInterval(timer);timer=null;seq.forEach(clearTimeout);seq=[];stopSiren()}
+let ac=null,osc=null;
+function beep(f=880,d=.15){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.value=.08;o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function siren(){try{ac=ac||new AudioContext();osc=ac.createOscillator();const g=ac.createGain();g.gain.value=.05;osc.type='square';osc.connect(g);g.connect(ac.destination);osc.start();let up=true;const t=setInterval(()=>{if(!osc)return clearInterval(t);osc.frequency.setValueAtTime(up?960:640,ac.currentTime);up=!up},450);seq.push(t)}catch(e){}}
+function stopSiren(){try{osc&&osc.stop()}catch(e){}osc=null}
+
+function fall(){
+ chips('queda');left=S.secs;const C=2*Math.PI*100;
+ $('layer').innerHTML=`<div class="alarm" role="alertdialog" aria-label="Queda detectada"><h2>Queda detectada</h2><p>Você está bem? Se não cancelar, vamos avisar ${esc(S.contacts[0]?.n||'seu contato')} e abrir o SAMU.</p>
+ <div class="count"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="100" fill="none" stroke="#fff3" stroke-width="14"/><circle id="arc" cx="110" cy="110" r="100" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><span id="cnt">${left}</span></div>
+ <button class="btn" data-act="okay">Estou bem, cancelar</button><button class="btn ghost" data-act="now">Preciso de ajuda agora</button></div>`;
+ beep();
+ timer=setInterval(()=>{left--;$('cnt').textContent=left;$('arc').setAttribute('stroke-dashoffset',C*(1-left/S.secs));beep(left<=5?1200:880);if(left<=0){stop();sos()}},1000);
+}
+function now(){const d=new Date();return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
+function sos(){
+ chips('socorro');S.hist.unshift({d:now(),t:'Socorro',x:'Contagem terminou sem resposta'});save();
+ const c=S.contacts[0];
+ const steps=[S.callFam&&c?`Ligando para ${esc(c.n)}`:null,S.sms?`SMS com localização para ${S.contacts.length} contato(s)`:null,'Localização ao vivo compartilhada',S.sirene?'Sirene tocando':null].filter(Boolean);
+ $('layer').innerHTML=`<div class="alarm" style="background:var(--bg);color:var(--ink);text-align:left;padding-top:48px;overflow-y:auto">
+ <h2 style="color:var(--red)">Socorro acionado</h2><p class="small" style="margin:4px 0 12px">-3,1190, -60,0217 · Av. Exemplo, 1200</p>
+ <div class="card" id="steps">${steps.map((s,i)=>`<div class="step"><div class="dot" id="d${i}"></div><div>${s}</div></div>`).join('')}</div>
+ <button class="btn call192" data-act="dial">Ligar 192 · SAMU</button>
+ <p class="small" style="margin:6px 0 12px">O Android exige um toque para ligar para números de emergência.</p>
+ <div class="helmet">⚠ Não tire o capacete. Espere o socorro.</div>
+ <div style="margin-top:12px"><button class="btn alt" data-act="false">Foi alarme falso</button></div></div>`;
+ if(S.sirene)siren();
+ steps.forEach((_,i)=>{const d=()=>$('d'+i);seq.push(setTimeout(()=>{d()&&d().classList.add('run')},i*1200+200));seq.push(setTimeout(()=>{const e=d();if(e){e.className='dot done';e.textContent='✓'}},i*1200+1300))});
+}
+function lock(){
+ chips('lock');const m=S.med,v=x=>esc(x)||'<span style="color:#9aa0a6">não preenchido</span>';
+ $('layer').innerHTML=`<div class="lock"><div class="time">9:41</div><div style="text-align:center;color:#cfd3d8">sábado, 12 de dezembro</div>
+ ${S.lockMed?`<div class="med"><div class="row"><b style="font-family:'Barlow Condensed';font-size:22px">SOS Queda · ficha médica</b></div>
+ <dl><dt>Nome</dt><dd>${v(m.nome)}</dd><dt>Sangue</dt><dd>${v(m.sangue)}</dd><dt>Alergias</dt><dd>${v(m.alergias)}</dd><dt>Condições</dt><dd>${v(m.doencas)}</dd><dt>Remédios</dt><dd>${v(m.remedios)}</dd><dt>Plano</dt><dd>${v(m.plano)}</dd><dt>Contato</dt><dd>${esc(S.contacts[0]?.n||'')} ${esc(S.contacts[0]?.t||'')}</dd></dl></div>`:'<p style="margin-top:24px;text-align:center">A ficha está desligada nos ajustes.</p>'}
+ <div style="margin-top:auto"><button class="btn call192" data-act="dial">Ligar 192 · SAMU</button><button class="btn alt" style="color:#fff;border-color:#fff6" data-go="home">Voltar ao app</button></div></div>`;
+}
+function dial(){
+ stopSiren();
+ $('layer').insertAdjacentHTML('beforeend',`<div class="dial" id="dialer"><div class="small">Discador do Android</div><div class="num">192</div><div class="small">O número já vem digitado. Falta só o toque.</div>
+ <button class="go" data-act="ring" aria-label="Ligar"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11 11 0 00.6 3.6 1 1 0 01-.25 1z"/></svg></button>
+ <div id="ringing" class="small"></div><button class="btn alt" style="max-width:240px" data-act="closedial">Fechar</button></div>`);
+}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go){e.preventDefault();return go(b.dataset.go)}
+ if(b.dataset.sens){S.sens=b.dataset.sens;save();return go('aj')}
+ if(b.dataset.del){S.contacts.splice(+b.dataset.del,1);save();return go('cont')}
+ if(b.dataset.up){const i=+b.dataset.up;[S.contacts[i-1],S.contacts[i]]=[S.contacts[i],S.contacts[i-1]];save();return go('cont')}
+ const a=b.dataset.act;
+ if(a==='start'){S.onb=true;save();go('home')}
+ else if(a==='fall')fall();
+ else if(a==='okay'){stop();S.hist.unshift({d:now(),t:'Cancelado',x:`Cancelado com ${left}s restantes`});save();go('home')}
+ else if(a==='now'){stop();sos()}
+ else if(a==='dial')dial();
+ else if(a==='ring'){$('ringing').textContent='Chamando SAMU 192… (simulação)'}
+ else if(a==='closedial'){$('dialer').remove()}
+ else if(a==='false'){stop();S.hist[0]={...S.hist[0],t:'Alarme falso',x:'Contatos avisados por SMS: “Estou bem, foi alarme falso.”'};save();go('home')}
+ else if(a==='add'){const n=$('cn').value.trim(),t=$('ct').value.trim();if(n&&t){S.contacts.push({n,t});save();go('cont')}}
+ else if(a==='reset'){S=JSON.parse(JSON.stringify(def));S.onb=true;save();go('aj')}
+});
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset.med){S.med[t.dataset.med]=t.value;save()}
+ else if(t.id==='sangue'){S.med.sangue=t.value;save()}
+ else if(t.id==='secs'||t.id==='speed'){S[t.id]=+t.value;$(t.id+'V').textContent=t.value;save()}
+ else if(t.id==='msg'){S.msg=t.value;save()}
+});
+document.addEventListener('change',e=>{
+ const t=e.target;if(t.classList.contains('sw')){S[t.id]=t.checked;save();if(t.id==='on')go('home')}
+ if(t.id==='sangue'){S.med.sangue=t.value;save()}
+});
+$('chips').addEventListener('click',()=>{if(innerWidth<=860)document.querySelector('.phone').scrollIntoView({behavior:'smooth'})});
+go(tab);
+}
+</script>
+</body>
+</html>
